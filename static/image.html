@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fruit Vision - Image</title>
+  <link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<main>
+  <div class="app">
+
+    <div class="head">
+      <h1>Fruit Detection</h1>
+      <div class="toggle">
+        <button onclick="location.href='/'">Webcam</button>
+        <button class="active">Image</button>
+      </div>
+    </div>
+
+    <div class="stage-wrap">
+      <div class="stage" id="stage">
+        <img id="preview" alt="" hidden>
+        <canvas id="overlay"></canvas>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button id="uploadBtn" class="pill">Upload Image</button>
+      <button class="pill small" onclick="location.href='/history'">History</button>
+    </div>
+
+    <aside class="panel">
+      <ul class="legend">
+        <li><span class="dot" style="background:#00BF63"></span>Unripe</li>
+        <li><span class="dot" style="background:#FFDD57"></span>Ripe</li>
+        <li><span class="dot" style="background:#FF3333"></span>Rotten</li>
+      </ul>
+      <h2>Result</h2>
+      <ul id="result" class="result"></ul>
+    </aside>
+
+  </div>
+</main>
+
+<input type="file" id="fileInput" accept="image/*" hidden>
+<script src="/static/image.js"></script>
+</body>
+</html>

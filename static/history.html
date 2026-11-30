@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>History - Fruit Detection</title>
+  <link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; font-family: 'Mali', system-ui, sans-serif; }
+    body { max-width: 1000px; margin: 0 auto; padding: 32px; }
+    h1 { margin: 0 0 8px; font-size: 28px; }
+    table { width: 100%; margin-top: 16px; border-collapse: collapse; }
+    th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid #C8D0DA; }
+    th { background: #C8D0DA; }
+    img { width: 150px; height: 96px; object-fit: cover; border-radius: 10px; display: block; }
+  </style>
+</head>
+<body>
+  <h1>Scan History</h1>
+  <a href="/">← Back</a>
+  <table>
+    <thead><tr><th>ID</th><th>Image (click to open)</th><th>Result</th><th>Source</th><th>Time</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <script>
+    fetch("/api/history").then(r => r.json()).then(rows => {
+      document.getElementById("rows").innerHTML = rows.length ? rows.map(r => `
+        <tr>
+          <td>${r.id}</td>
+          <td><a href="/api/scan/${r.id}/image" target="_blank"><img src="/api/scan/${r.id}/image" alt=""></a>
+              <a href="/api/scan/${r.id}/image?kind=original" target="_blank">original</a></td>
+          <td>${r.summary || "No fruit detected"}</td>
+          <td>${r.source}</td>
+          <td>${String(r.created_at).replace("T", " ")}</td>
+        </tr>`).join("") : '<tr><td colspan="5">No scans yet</td></tr>';
+    });
+  </script>
+</body>
+</html>
+

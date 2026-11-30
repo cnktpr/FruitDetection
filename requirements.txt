@@ -1,0 +1,9 @@
+ultralytics
+fastapi
+uvicorn
+python-multipart
+pymysql
+opencv-python
+numpy
+pyyaml
+python-dotenv

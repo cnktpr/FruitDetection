@@ -1,0 +1,253 @@
+* {
+  box-sizing: border-box;
+  font-family: 'Mali', system-ui, sans-serif;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+:root {
+  --gray: #C8D0DA;
+}
+
+body {
+  margin: 0;
+  background: #fff;
+  color: #000;
+}
+
+main {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+/* layout */
+.app {
+  width: 100%;
+  max-width: 1240px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  grid-template-areas: "head ." "stage panel" "actions .";
+  column-gap: 16px;
+  row-gap: 16px;
+}
+
+.head {
+  grid-area: head;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.stage-wrap {
+  grid-area: stage;
+}
+
+.actions {
+  grid-area: actions;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+}
+
+.panel {
+  grid-area: panel;
+}
+
+@media (max-width: 860px) {
+  main {
+    padding: 16px;
+  }
+
+  .app {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "head" "stage" "actions" "panel";
+  }
+}
+
+/* header */
+h1 {
+  margin: 0;
+  font-size: clamp(22px, 3vw, 30px);
+  font-weight: 600;
+}
+
+.toggle {
+  display: flex;
+  border-radius: 999px;
+  background: #fff;
+  overflow: hidden;
+  box-shadow: 4px 6px 10px rgba(0, 0, 0, .28);
+}
+
+.toggle button {
+  border: 0;
+  background: #fff;
+  padding: 11px 26px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  border-radius: 999px;
+}
+
+.toggle .active {
+  background: var(--gray);
+}
+
+/* stage 16:9 */
+.stage {
+  --maxh: max(280px, calc(100vh - 300px));
+  position: relative;
+  width: min(100%, calc(var(--maxh) * 16 / 9));
+  aspect-ratio: 16 / 9;
+  margin: 0 auto;
+  border-radius: 28px;
+  overflow: hidden;
+  background: #fff;
+}
+
+.stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  border: 5px solid #000;
+  border-radius: 28px;
+}
+
+.stage video,
+.stage img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.stage canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.layer {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.off-text {
+  margin: 0;
+  font-size: clamp(18px, 2.4vw, 26px);
+  font-weight: 600;
+}
+
+/* buttons */
+.pill {
+  background: var(--gray);
+  border: 0;
+  border-radius: 999px;
+  padding: 15px 38px;
+  font-size: 17px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pill:hover {
+  background: #b8c2cf;
+}
+
+.pill.small {
+  padding: 15px 26px;
+}
+
+.notice {
+  flex-basis: 100%;
+  margin: 0;
+  text-align: center;
+  color: #b00020;
+  font-size: 14px;
+}
+
+/* right panel */
+.panel {
+  align-self: start;
+  min-height: 290px;
+  background: var(--gray);
+  border-radius: 28px;
+  padding: 28px 30px;
+}
+
+.legend {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 16px;
+}
+
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.dot {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  flex: none;
+  display: inline-block;
+}
+
+.dot.sm {
+  width: 14px;
+  height: 14px;
+}
+
+.panel h2 {
+  margin: 22px 0 10px;
+  padding-top: 16px;
+  font-size: 16px;
+  border-top: 2px solid rgba(0, 0, 0, .12);
+}
+
+.result {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+  font-size: 15px;
+  max-height: 220px;
+  overflow: auto;
+}
+
+.result li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.result .muted {
+  opacity: .6;
+}

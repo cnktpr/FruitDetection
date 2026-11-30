@@ -1,0 +1,12 @@
+.env
+.vscode/
+dataset/
+dataset_24/
+runs/
+*.cache
+yolo26s.pt
+yolov8s.pt
+__pycache__/
+*.pyc
+venv/
+.venv/

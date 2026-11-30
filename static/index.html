@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fruit Detection</title>
+  <link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<main>
+  <div class="app">
+    <div class="head">
+      <h1>Fruit Detection</h1>
+      <div class="toggle">
+        <button class="active">Webcam</button>
+        <button onclick="location.href='/image'">Image</button>
+      </div>
+    </div>
+
+    <div class="stage-wrap">
+      <div class="stage" id="stage">
+        <video id="video" autoplay playsinline muted hidden></video>
+        <canvas id="overlay"></canvas>
+
+        <div class="layer" id="allowLayer">
+          <button id="allowBtn" class="pill">Allow camera</button>
+        </div>
+        <!-- icon กล้อง -->
+        <div class="layer" id="offLayer" hidden>
+          <svg width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="#000"
+               stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14.5 4h-5L8 6H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-3z"/>
+            <circle cx="12" cy="12.5" r="3.5"/>
+            <line x1="3" y1="3" x2="21" y2="21"/>
+          </svg>
+          <p class="off-text">Webcam Disabled</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button id="mainBtn" class="pill">Disable Webcam</button>
+      <button id="saveBtn" class="pill small" hidden>Save</button>
+      <button class="pill small" onclick="location.href='/history'">History</button>
+      <p id="notice" class="notice" hidden></p>
+    </div>
+
+    <aside class="panel">
+      <ul class="legend">
+        <li><span class="dot" style="background:#00BF63"></span>Unripe</li>
+        <li><span class="dot" style="background:#FFDD57"></span>Ripe</li>
+        <li><span class="dot" style="background:#FF3333"></span>Rotten</li>
+      </ul>
+      <h2>Result</h2>
+      <ul id="result" class="result"></ul>
+    </aside>
+
+  </div>
+</main>
+
+<script src="/static/webcam.js"></script>
+</body>
+</html>
+
